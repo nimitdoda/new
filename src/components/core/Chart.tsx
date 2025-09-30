@@ -1,6 +1,6 @@
 'use client';
 
-import { createChart, ColorType } from 'lightweight-charts';
+import { createChart, ColorType, CandlestickSeries } from 'lightweight-charts';
 import React, { useEffect, useRef } from 'react';
 
 export const Chart = (props) => {
@@ -41,7 +41,7 @@ export const Chart = (props) => {
     });
     chart.timeScale().fitContent();
 
-    const newSeries = chart.addCandlestickSeries({
+    const newSeries = chart.addSeries(CandlestickSeries, {
         upColor: '#26a69a',
         downColor: '#ef5350',
         borderDownColor: '#ef5350',
